@@ -1,5 +1,4 @@
 on:
-  pull_request:
   push:
     branches: [main]
 
@@ -12,8 +11,6 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v2
-      with:
-        ref: ${{ github.head_ref }}
 
     - name: Build
       uses: actions/jekyll-build-pages@v1.0.7

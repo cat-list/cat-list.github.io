@@ -1,0 +1,35 @@
+# Checks pull requests: the site must build, and new or changed software
+# entries must have valid front matter. Read-only, so it is safe to approve
+# for first-time contributors.
+name: Check PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-entries:
+    name: Check software entries
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Check front matter of added or changed entries
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: ruby .github/scripts/check-software.rb --base "$BASE_SHA"
+
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Build
+      uses: actions/jekyll-build-pages@v1.0.7
